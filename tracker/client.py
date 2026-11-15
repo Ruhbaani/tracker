@@ -107,7 +107,7 @@ def main():
     try:
         for part_hash in [part1, part2]:
 
-            # Step 1: Locate the part using the tracker.
+            # Locate the part using the tracker.
             location = get_server_location(part_hash)
 
             if location is None:
@@ -117,17 +117,16 @@ def main():
             host = location["host"]
             port = location["port"]
 
-            # Step 2: Connect directly to the server.
+            # Connect to the server.
             part_data = download_part(host, port, part_hash)
 
             if part_data is None:
                 print(f"Server does not have part: {part_hash}")
                 return
 
-            # Step 3: Append parts in the correct order.
             finaldata.extend(part_data)
 
-        # Step 4: Save the complete file.
+        # Reassembled file is saved
         output_path = Path("reassembled.bin")
 
         with output_path.open("wb") as file:
